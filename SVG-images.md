@@ -1,11 +1,11 @@
-# SVG images support
+## SVG images support
 
 SVG can be added to HTML with img tags but this method created a resterized image and should be avoided to keep the image as vector. 
 
 To obtain vector images in your PDFs, embed svg cotnent directly with `svg` tags or using the object tag like this
 `<object type = "image/svg+xml" data="images/tiger.svg" width="200"/>`.
 
-## Tips with SVG files
+### Tips with SVG files
 
 Some SVG files need some cleanup before they can be easilly used in HTML. 
 
