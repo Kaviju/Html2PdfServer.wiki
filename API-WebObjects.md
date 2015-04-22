@@ -1,0 +1,59 @@
+The [Html2PDFService class](https://github.com/Kaviju/Html2PdfServer/blob/master/SampleWebObjectsApp/Sources/html2pdfserver/sampleapp/Html2PDFService.java) is provided in the sample WebObjects application.
+
+
+### Usage
+
+A Html2PDFService.Request object is used to specify the commands required to create the final document.
+
+All command methods returns the request object to allow commands chainning.
+
+```java
+Request pdfRequest = Html2PDFService.createRequest();
+pdfRequest.addComponent(currentPage);
+```
+Can be put on a single line
+```java
+Request pdfRequest = Html2PDFService.createRequest().addComponent(currentPage);
+```
+To create a PDF of the current page:
+
+```java
+public WOActionResults pdfVersionOfCurrentPage() {
+	WOComponent currentPage = context().page();
+		return Html2PDFService.createRequest().addComponent(currentPage).createInlineViewResponse(currentPage.name()+".pdf");
+	}
+```
+
+#### Server command methods
+
+```public Request setCurrentPageNumber(int pageNumber)```  
+Set the current page number for the next source.
+
+```public Request addBlankPage()```  
+Add a blank page to the final document.
+
+```public Request addRendererInfos()```  
+Add the renderer infos to the final document.
+
+```public Request addComponent(WOComponent component)```  
+Add a component response to the final document.
+
+```public Request addDirectAction(String actionName, NSDictionary<String, Object> params)```  
+Add a direct action response to the final document.
+
+
+```public Request fetchPdfFromServer()```  
+Send the request to the server and wait for the pdf data. This method is optional, it will be executed automatically when required.
+
+#### Getting pdf data methods
+
+```public byte[] getPdfData()```  
+Get the pdf as raw data.
+
+```public ERXResponse createInlineViewResponse(String fileName)```  
+Create a response for displaying the PDF inside the browser window.
+
+```public ERXResponse createInlineViewResponse(String fileName)```  
+Create a response for downloading the PDF document.
+
+
