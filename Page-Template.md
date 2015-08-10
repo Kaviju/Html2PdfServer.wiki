@@ -58,7 +58,7 @@ Iframe content is normally loaded from another URL but this add unnecessary comp
 
 ### Available variables
 
-Before rendering a page, the server will search elements with special names and replace their innerText with the current value. Usually, a span is used like this `<span class="cssClass" name="pageNumber"/>`
+Before rendering a page, the server will search elements with special names and replace their innerText with the current value. Usually, a span is used like this `<span class="cssClass" name="pageNumber"></span>`
 
 Supported variables :
 - `name = "pageNumber"`
