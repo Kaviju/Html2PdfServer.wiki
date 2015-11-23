@@ -35,13 +35,20 @@ public WOActionResults pdfVersionOfCurrentPage() {
 #### Server command methods
 
 ```public Request addComponent(WOComponent component)```  
-Add a component response to the final document.
+Append a component response to the final document.
 
 ```public Request addDirectAction(String actionName, NSDictionary<String, Object> params)```  
-Add a direct action response to the final document.
+Append a direct action response to the final document.
+
+```public Request addPdfFromResource(String filename)```
+```public Request addPdfFromResource(String filename, String framework)```
+Append a pdf document from the application or framework resources to the final document.
 
 ```public Request setCurrentPageNumber(int pageNumber)```  
 Set the current page number for the next source.
+
+```public Request ensureEvenPageCount()```  
+Make sure the next document begin on an odd page (front side of paper) when assembling a batch duplex print job.
 
 ```public Request addBlankPage()```  
 Add a blank page to the final document.

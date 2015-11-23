@@ -49,6 +49,12 @@ curl -o github.pdf -d $'renderPdfAtUrl:https://www.github.com\naddRendererInfos'
 - **renderPdfAtUrl:*completeUrlOfTheSource***  
 Add the rendered PDF of the source to the final document.
 
+- **appendPdfAtUrl:*completeUrlOfTheDocument***  
+Add a PDF to the final document.
+
+- **ensureEvenPageCount**  
+Make sure the next document begin on an odd page (front side of paper) when assembling a batch duplex print job.
+
 - **insertBlankPage**  
 Add a blank page to the final document.
 
