@@ -13,7 +13,8 @@ The iframe height will be adjusted on every page to the computed content height 
 
 ### Put everything in one document
 
-Iframe content is normally loaded from another URL but this add unnecessary complexity. A simple work around is to put the iframe content inside an hidden div and add this small script to the page and trigger it on the onLoad handler of the body.
+Iframe content is normally loaded from another URL but this add unnecessary complexity. A simple work around is to put the iframe content inside an hidden xmp block and add this small script to the page that will copy the content inside the iFrame. Any block element can be used but xmp is recommended because it does not parse their content so any javascript will not be executed before being moved inside the final location. 
+
 
 ```html
 	<html>
@@ -25,9 +26,8 @@ Iframe content is normally loaded from another URL but this add unnecessary comp
 			{
 				var headHtml = document.getElementsByTagName("head")[0].innerHTML;
 		
-				var elemDiv = document.getElementById("contentDiv");
+				var elemDiv = document.getElementById("PdfContentBlock");
 				var contentHTML = elemDiv.innerHTML;
-				document.getElementById("contentDiv");
 		
 				var elemFrame = document.getElementById("contentFrame");
 				var doc = elemFrame.contentDocument;
@@ -44,13 +44,14 @@ Iframe content is normally loaded from another URL but this add unnecessary comp
 				doc.write('</body></html>');
 				doc.close();
 			}
+			window.addEventListener("load", copyContent, false);
 		</script>
 	...
 	</head>
-	<body onLoad="copyContent();" marginTop="20" marginBottom="30" marginLeft="30" marginRight="30" width="100%">
+	<body marginTop="20" marginBottom="30" marginLeft="30" marginRight="30" width="100%">
 		Page template HTML
-		<div id = "contentDiv" style = "display:none;">
-		</div>
+		<xmp id = "PdfContentBlock" style = "display:none;">
+		</xmp>
 	</body>
 	</html>
 ```
