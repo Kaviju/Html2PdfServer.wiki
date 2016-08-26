@@ -30,6 +30,14 @@ Margins are defined in paper point (1/72 of an inch). By default they are all se
 
 The special margin *marginOffsetForEvenPages* is used to replicate the mirror margins of Word; it specify an offset in pt to apply on even pages (move the content to the left x pt). For duplex, you specify the correct margins for the odd pages and the offset to apply on even pages.
 
+#### A warning about margins
+
+Mac OS X printing does not allows to render outside the imageable area defined by the printer. If you specify a left or top margin bellow the printer minimal margins, the printer margins will be used and the resulting PDF will be offset to the right and/or bottom.
+
+VipRiser, a virtual PDF printer has no minimum margins defined If this printer is found on the system, it will be used to make sure the specified margin are used.
+
+It is strongly recommended to install this driver to make sure you do not experience a margin problem. [https://onflapp.wordpress.com/vipriser/](https://onflapp.wordpress.com/vipriser/)
+
 ## Scaling
 
 A Letter page with 20 pt margins offers a printable width of 672 pt. With a 1 paper pt = 1 web px, this is way too small for most usages. The renderer will look at the content and adjust a scale to fit the rendered HTML with inside the defined printable area like most browser now do when printing.
