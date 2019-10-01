@@ -44,7 +44,7 @@ With renderer information:
 curl -o github.pdf -d $'renderPdfAtUrl:https://www.github.com\naddRendererInfos' http://localhost:1453
 ```
 
-####Supported commands
+#### Supported commands
 
 - **renderPdfAtUrl:*completeUrlOfTheSource***  
 Add the rendered PDF of the source to the final document.
