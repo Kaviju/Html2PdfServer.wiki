@@ -58,8 +58,11 @@ Make sure the next document begin on an odd page (front side of paper) when asse
 - **insertBlankPage**  
 Add a blank page to the final document.
 
-- **setCurrentPageNumber:*completeUrlOfTheSource***  
+- **setCurrentPageNumber:*pageNumber***  
 Specify the current page number. The initial page number can also be overided in the html body attribute `firstPageNumber`. 
+
+- **setOutputFilter:*filterName***  
+Apply a Quartz filter to the final PDF before returning it. Filter name is the .qfilter file name without exensios. Filter are searched inside app resources then in '/Library/Filters/' then in '/System/Library/Filters/'. Included filters in app are 75avg, 75low, 110avg, 150avg, 150low, 300avg, 300low where the first part is the reduced dpi and the second part if the jpeg quality used.
 
 - **addRendererInfos**  
 Add the renderer information pages to the final document.
