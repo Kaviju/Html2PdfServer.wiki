@@ -5,6 +5,13 @@ This application requires GUI access so it need to be launched in a Aqua context
 * **numberOfRenderers** [int] Specify the number of renderer process to create, by default 0 meaning 1 renderer per logic CPU core.
 * **listenAddress** Specify the ip address the server should bind to, by default localhost only. Uses * for all local addresses.
 * **listenPort** [int] Specify the port number the server should bind to, by default 1453.
+* **applyPdfPostFilter** [bool] By default will send the result pdf to an external filter before returning it.
+* **pdfPostFilter** [string] External filter invocation, should use full path form command, expect the input pdf in stdin and return the result on stdout.
+
+### Post filter samples
+Acrobat DC refuse to open some raw files and the program will embed full resolution images. To solve this problem, we can clean the file using ps2pdf from the ghostscript package will clean up and reduce file size. The package is easily installed with mac brew using the command ```brew install gs```. Here are the recommended post filter commands to use for ps2pdf:
+- ```/opt/homebrew/bin/ps2pdf -dPDFSETTINGS=/printer - -``` on Apple silicon Mac
+- ```/usr/local/bin/ps2pdf -dPDFSETTINGS=/printer - -``` on Intel Mac
 
 ### Auto start for a real server setup
 
