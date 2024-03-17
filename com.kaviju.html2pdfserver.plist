@@ -20,6 +20,10 @@
 		<string>localhost</string>
 		<string>-listenPort</string>
 		<string>1453</string>
+		<string>-applyPdfPostFilter</string>
+		<string>1</string>
+		<string>-pdfPostFilter</string>
+		<string>/opt/homebrew/bin/ps2pdf -dPDFSETTINGS=/printer - -</string>
 	</array>
 </dict>
 </plist>
