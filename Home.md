@@ -19,3 +19,6 @@ For exemple opening `http://localhost:1453/?url=http%3A%2F%2Fwww.apple.com` in a
 
 Add `&withRendererInfos=1` to request the debug informations page. This page will be added at the end of the document.
 
+## Server status query
+
+To retrieve the current server status formatted in json, fetch this url (adjust with your server config) `http://localhost:1453/status`
